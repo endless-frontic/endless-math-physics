@@ -1,0 +1,15 @@
+# Endless Math Physics bundle layer: inserts the bundle's two plugin rows before
+# the profile's own user layer.
+#
+# `endless-math-physics` is infrastructure (panel routes + persisted switch
+# state); `endless-math-physics-skill` is the single feature plugin. The switch
+# itself defaults to off; enable it in the sidebar panel or set `enabled: true`
+# in the skill row's config.
+- insert:
+    - id: endless-math-physics
+      name: 'endless-math-physics'
+      config: {}
+
+    - id: endless-math-physics-skill
+      name: 'endless-math-physics/plugins/skill.js'
+      config: {}

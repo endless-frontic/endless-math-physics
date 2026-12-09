@@ -1,0 +1,73 @@
+# Changelog
+
+## 0.4.0 — first public release
+
+Extracted from the experimental, private `dsh-rsi` 0.3.1 bundle. The release
+keeps only the self-organizing skill provider; the `rsi-memory` and
+`rsi-capability` plugins were empty stubs and are not shipped.
+
+### Added
+
+- Public package identity: `endless-math-physics` (npm, MIT), bundle rows
+  `endless-math-physics` (host entry) and `endless-math-physics-skill` (feature
+  plugin).
+- 34 bundled skills (`math` 5, `physics` 10, `shared` 12, `lean` 3,
+  `_meta` 2, `_fallback` 1, `_router` 1).
+- `/endless-skill` command: `status`, `list`, `usage`, `profiles`, `outcome`,
+  `audit`, `evolve`.
+- Optional **external math/physics pack bridge** for seven license-sensitive
+  cards that are intentionally not bundled: `externalSkillDirs` plugin config
+  (absolute or `~/...` paths), read-only scanning through the same provider,
+  router index group with a third-party trust boundary note, `[external]`
+  labels, bundled-wins duplicate protection, external-directory watching, and
+  status reporting for configured directories and loaded external cards.
+- Web sidebar panel reduced to the single self-organizing skill switch.
+- `locale/en.json` metadata for the plugin manager, package icon, and a closed
+  npm `files` payload.
+- `NOTICE`, `THIRD_PARTY.md`, and `licenses/` with the upstream license texts
+  required for the redistributed skill content.
+
+### Changed
+
+- Bundle/plugin/route/state/command identities now use the public name:
+  - route prefix `/dsh-rsi/api` → `/endless-math-physics/api` (no old alias);
+  - state dir `storages/dsh-rsi/` → `storages/endless-math-physics/`;
+  - command `/rsi-skill` → `/endless-skill` (no old alias);
+  - router skill `rsi-skill-router` → `endless-skill-router`;
+  - provider `rsi-library` → `endless-library`;
+  - search tool `rsi_skill_search` → `endless_skill_search`;
+  - router message source kind `dsh-rsi-skill` → `endless-math-physics-skill`;
+  - profile/route paths documented for migration in `README.md`.
+- `SWITCHES` reduced from three switches to one; the panel shows a single row.
+- Runtime UI, log, and command text translated to English; fixed corrupted
+  dash/`régime` characters in the router and research skill cards.
+- `dsh` engines pinned to `>=0.2.1-rc.5 <0.3`; Node `>=24.9.0`.
+- `PROFILE.md` rewritten as implemented-vs-roadmap: the shipped profile store
+  records `triggered/succeeded/failed` only. Attempt-level counters, assist
+  counters, per-benchmark splits, and `lift` remain roadmap items.
+- Third-party provenance corrected: imported cards now point at the shipped
+  `licenses/` notices instead of a snapshot path outside the npm package.
+
+### Removed
+
+- Seven vendor-pack cards (`knot-invariants`, `graph-certificates`,
+  `exact-operator-algebra`, `interval-verification`, `proof-construction`,
+  `theoretical-physics-checks`, `physics-computational-verification`) were
+  removed from the bundled library because the vendor pack declares no
+  redistribution license for them. They are reachable only through the optional
+  external pack bridge, and the pack owner's license governs them.
+- The vendor snapshot (`third_party/`) and archived pre-production material
+  (`_archive/`) were moved outside the publishable package; the npm payload
+  carries no vendor or archived content, only the required license texts.
+- The experimental `rsi-memory` and `rsi-capability` stub plugins and their rows
+  are not shipped.
+
+### Known gaps
+
+- The external pack bridge serves cards from absolute filesystem paths; it is
+  read-only and local, but the DSH skill provider does not sandbox those paths,
+  so configure only directories you trust.
+- Skill evolution remains proposal-only; there is no evaluator integration.
+- The panel and command text are hardcoded English rather than routed through
+  the Client locale service.
+- 5 bundled cards still lack `whenToUse` (audit warnings only; pre-existing).

@@ -1,0 +1,49 @@
+Endless Math Physics
+Copyright (c) 2026 Endless Frontier
+
+This package is distributed under the MIT license (see LICENSE). It bundles
+skill cards curated from third-party sources. The attribution and license
+notices required for that material are reproduced below and in full under
+`LICENSES/`.
+
+Third-party material included in the npm package
+------------------------------------------------
+
+1. Skills curated from `K-Dense-AI/scientific-agent-skills`
+   (https://github.com/K-Dense-AI/scientific-agent-skills,
+   commit ec59a29a03d5c40f73ab40878df04860bc00e876), licensed MIT:
+     - `qutip`
+     - `units-uncertainty`
+     - `bayesian-modeling` (curated from the K-Dense `pymc` card; the pack also
+       pins PyMC's declared license reference, shipped under
+       `LICENSES/Apache-2.0-PyMC-declared-reference.txt`)
+   Full MIT text: `LICENSES/MIT-K-Dense-AI-scientific-agent-skills.txt`.
+
+2. `lean-proof`, curated from `leanprover/skills`
+   (https://github.com/leanprover/skills,
+   commit 7d3da0282e7b724b07620e45cf212f2e05e19334), licensed Apache-2.0.
+   Full text: `LICENSES/Apache-2.0-leanprover-skills.txt`.
+
+3. `lean-statement-audit`, curated from `scottnarmstrong/LeanAutoformalizationSkills`
+   (https://github.com/scottnarmstrong/LeanAutoformalizationSkills,
+   commit 1837b95b3d5a9fd8d311367603902ad7fe261adf), licensed CC-BY-4.0.
+   This package distributes a modified, condensed version of the original skill
+   card; the modification is a rewritten summary. Attribution to the original
+   author and repository is given in `THIRD_PARTY.md`.
+   Full text: `LICENSES/CC-BY-4.0-LeanAutoformalizationSkills.txt`.
+
+Vendor-pack cards: not redistributed
+------------------------------------
+
+Seven cards from the separate `math-physics-research-pack-v2` pack are NOT
+bundled in this package and are NOT redistributed by it: `knot-invariants`,
+`graph-certificates`, `exact-operator-algebra`, `interval-verification`,
+`proof-construction`, `theoretical-physics-checks`,
+`physics-computational-verification`. The vendor pack declares no license for
+those cards, so their redistribution rights are unconfirmed.
+
+The plugin offers an optional read-only bridge (`externalSkillDirs` config) for
+users who have that pack from its owner. The pack owner's license governs those
+external files; this package claims no license over them and ships no copy of
+the pack or of any archived material. See `THIRD_PARTY.md` for the bridge
+semantics and its trust boundary.
