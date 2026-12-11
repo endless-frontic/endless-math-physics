@@ -1,4 +1,4 @@
-# Endless Math Physics
+# Math-Physics Skills
 
 A self-organizing **math and physics skill library** for
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH).

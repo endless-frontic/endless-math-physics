@@ -1,6 +1,6 @@
 {
   "name": "endless-math-physics",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Self-organizing math and physics skill library for DSH: 34 authored research skills, a session-start router, metadata search, usage recording, human-approved evolution proposals, and an optional read-only bridge for an externally installed math/physics skill pack.",
   "type": "module",
   "license": "MIT",

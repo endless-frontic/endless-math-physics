@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.1 — 2026-12-11
+
+### Changed
+
+- Display name is now **Math-Physics Skills** in the plugin metadata and market
+  index. The npm package name `endless-math-physics`, bundle row ids, slash
+  commands, routes, on-disk state paths, and the durable message source kind are
+  unchanged.
+
 ## 0.4.0 — first public release
 
 Extracted from the experimental, private `dsh-rsi` 0.3.1 bundle. The release
