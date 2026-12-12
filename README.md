@@ -18,6 +18,18 @@ It ships 34 bounded research skills plus the machinery that makes them usable:
 
 Everything runs locally. The bundle makes no network requests of its own.
 
+## Reported effect
+
+A December 2026 technical report evaluated the skill-routing design against the same
+**DeepSeek-V4.1-Flash** baseline with native DSH compaction. It reports a **10.4% mean relative
+gain** over the baseline: BrokenArxiv0926 49.69% → 59.71%, ArxivMath 0926 45.28% → 49.05%, and
+TCSExam construction mean reward 0.8013 → 0.8221, at an estimated **+33.6% cost per task**.
+
+That evaluation used a **41-card** library. This public package bundles **34 cards**; the remaining
+seven are installed separately as the optional external pack described below, so public scores can
+differ. The full excerpt, caveats, and the evaluation setup are in
+[the report](https://github.com/libertywing/endless-plugins/blob/main/reports/context-manager-and-skill-router.md).
+
 ## Requirements
 
 - DSH `>=0.2.1-rc.5 <0.3`.
