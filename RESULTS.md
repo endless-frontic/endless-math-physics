@@ -21,10 +21,12 @@ The same excerpt reports estimated cost per task rising by **24.3%**.
 
 - Ours-Skill uses on-demand routing except on PRL-Bench, where it preloads a preselected
   `prl-bench-researcher` card; the PRL result is therefore not purely router-selected. Table 1 of the
-  report lists that dedicated card separately.
-- The evaluation library contains **41 cards** (including the router). This public package bundles
-  **34 cards**; seven further cards can be installed separately as the optional external pack and
-  are selected by the same router (`endless-skill-router`). Public scores may therefore differ.
+  report groups this dedicated card under Physics.
+- The report's Table 1 lists **42 cards** by category, including the dedicated
+  `prl-bench-researcher` card. The evaluation's general library contains **41 cards** (including the
+  router). This public package bundles **34 cards**; seven further cards can be installed separately
+  as the optional external pack and are selected by the same router (`endless-skill-router`). The
+  dedicated PRL card is not part of the public package. Public scores may therefore differ.
 - These are report numbers from a fixed harness and task-specific judges/verifiers, not an official
   leaderboard.
 
