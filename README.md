@@ -262,3 +262,13 @@ notices ship in `NOTICE`, `THIRD_PARTY.md`, and `licenses/`. The vendor pack
 snapshot and archived material are not distributed with this package; the seven
 license-sensitive cards are available only through the optional external bridge,
 and their owner's license governs those files.
+
+## Optional frozen profiles
+
+Set the following environment variables before starting a new DSH process with the two matching Endless packages installed. Leave ENDLESS_PROFILE unset for normal desktop behavior.
+
+- ENDLESS_PROFILE selects memory (stable Memory only), skill (V12 Skill only), or both (V12 joint Memory and Skill). Explicit profile selection overrides the initial skill toggle. Use a dedicated profile and keep the selected plugins enabled.
+- ENDLESS_SUITE selects math, broken, tcs or prl. The first two use the same library. PRL uses a dedicated research instruction.
+- ENDLESS_V12_SKILLS optionally points to the absolute directory of an authorized, complete 41-card V12 library. The distributed 34-card library omits seven cards without redistribution permission. Scores from the full library do not describe the reduced library.
+
+Memory may send session content to the configured model provider. These profiles record auxiliary token usage and model metadata under DSH_HOME/context-manager/profile-usage.jsonl. Use a separate DSH_HOME per experiment. To revert, unset these variables and restart the process.

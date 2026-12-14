@@ -192,3 +192,13 @@ npm pack --dry-run --json
 ## 许可证与来源
 
 原创代码与自编技能卡片采用 MIT 许可证（`LICENSE`）。五张内置卡片整理自第三方来源，遵循其各自的许可证；必需的声明随附于 `NOTICE`、`THIRD_PARTY.md` 和 `licenses/`。供应商包快照与归档材料不随本包分发；七张有许可证约束的卡片只能通过可选的外部桥接获得，其文件受所有者许可证约束。
+
+## 可选的固定版本模式
+
+在新 DSH 进程启动前设置环境变量，并安装配套的两个 Endless 包。不设置 ENDLESS_PROFILE 时保留原桌面行为。
+
+- ENDLESS_PROFILE 可选 memory（稳定版 Memory 单开）、skill（V12 Skill 单开）、both（V12 联合版）。显式模式优先于 Skill 初始开关。请使用独立配置，并保持所选插件启用。
+- ENDLESS_SUITE 可选 math、broken、tcs、prl。前两项共用卡库，PRL 使用专用指令。
+- ENDLESS_V12_SKILLS 可指向已获授权的 41 张 V12 完整卡库绝对路径。公开包仅有 34 张，未包含缺少再分发许可的 7 张。完整卡库成绩不能用于宣称精简版成绩。
+
+启用 Memory 后，会话内容可能发送至配置的模型服务。辅助模型的用量和模型元数据记录在 DSH_HOME/context-manager/profile-usage.jsonl。实验应使用独立的 DSH_HOME。清除以上变量并重启即可恢复原模式。

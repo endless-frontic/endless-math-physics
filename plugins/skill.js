@@ -1,3 +1,8 @@
+import { verifyLibrary } from '../profiles/lib/skill-library.js'
+import { selection } from '../profiles/selection.js'
+import { apply as math } from '../profiles/plugins/math.js'
+import { apply as tcs } from '../profiles/plugins/tcs.js'
+import { apply as prl } from '../profiles/plugins/prl.js'
 /**
  * Self-organizing skill plugin.
  *
@@ -441,6 +446,13 @@ function commandUsage() {
  * @param {{ enabled?: boolean, access?: 'closed_book' | 'open_book' | 'either', externalSkillDirs?: string[] }} [config]
  */
 export function apply(ctx, config = {}) {
+  const selected = selection()
+  if (selected) {
+    if (selected.mode === 'memory') return
+    if (selected.suite !== 'prl') verifyLibrary()
+    const start = { math, broken: math, tcs, prl }[selected.suite]
+    return start(ctx, { ...config, enabled: true, access: 'closed_book' })
+  }
   markMounted('skill')
 
   const logger = ctx.logger

@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.4.3 — 2026-12-14
+
+### Added
+
+- Optional frozen profiles selected at process start with `ENDLESS_PROFILE=memory|skill|both` and
+  `ENDLESS_SUITE=math|broken|tcs|prl` (both must be set; leave unset for normal desktop behavior).
+  `skill` mounts the V12 standalone router; `both` mounts the V12 joint router; `memory` mounts no
+  skill router. PRL uses a dedicated research instruction.
+- `profiles/` in the package carries the selected V12 plugins and the 34 redistributable cards;
+  `ENDLESS_V12_SKILLS` can point at an authorized complete 41-card library, and auxiliary usage for
+  the profiles is recorded under `DSH_HOME/context-manager/profile-usage.jsonl`.
+- Documentation for the environment switches and privacy notes in the README/README.zh.
+
+### Notes
+
+- Default behavior with `ENDLESS_PROFILE` unset is unchanged. The public package still ships only 34
+  cards; the seven restricted cards are not redistributed, and results from the full 41-card library
+  do not describe the reduced public library.
+
 ## 0.4.2 — 2026-12-14
 
 ### Changed
