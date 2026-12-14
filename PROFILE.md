@@ -1,5 +1,7 @@
 # Skill profile semantics: implemented behavior and roadmap
 
+English | [中文](PROFILE.zh.md)
+
 This file describes exactly what the profile store does in version 0.4.0, and
 what it does not do yet. It deliberately does not claim evaluator-grade metrics
 that the code does not implement.
