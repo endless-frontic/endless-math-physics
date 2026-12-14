@@ -3,9 +3,9 @@
 English | [中文](RESULTS.zh.md)
 
 Excerpt of the December 2026 *Endless Frontier* technical report
-“Runtime Parallel Context Managing and Skill Routing for Long-Horizon Agents”, for the skill-router
-configuration only. All configurations run DeepSeek-V4.1-Flash at maximum reasoning effort; DSH is
-the standard harness with native compaction.
+“Parallel Context Management and On-Demand Skill Routing for Long-Horizon Agents”, for the
+skill-router configuration only. All configurations run DeepSeek-V4.1-Flash at maximum reasoning
+effort; DSH is the standard harness with native compaction.
 
 | Benchmark | DSH baseline | + Skill Router | Change |
 |---|---:|---:|---:|
@@ -19,8 +19,9 @@ The same excerpt reports estimated cost per task rising by **24.3%**.
 
 ## Evaluation scope
 
-- The report routes on both MathArena benchmarks and TCSExam and loads a preselected
-  `prl-bench-researcher` card on PRL-Bench, so the PRL result is not purely router-selected.
+- Ours-Skill uses on-demand routing except on PRL-Bench, where it preloads a preselected
+  `prl-bench-researcher` card; the PRL result is therefore not purely router-selected. Table 1 of the
+  report lists that dedicated card separately.
 - The evaluation library contains **41 cards** (including the router). This public package bundles
   **34 cards**; seven further cards can be installed separately as the optional external pack and
   are selected by the same router (`endless-skill-router`). Public scores may therefore differ.
@@ -29,6 +30,7 @@ The same excerpt reports estimated cost per task rising by **24.3%**.
 
 ## Reproduce / more
 
+- [Full technical report (PDF)](https://github.com/libertywing/endless-plugins/blob/main/technical-report/endless-context-manager-skill-router-2026-12.pdf)
 - [Full report excerpt](https://github.com/libertywing/endless-plugins/blob/main/reports/context-manager-and-skill-router.md)
 - [Benchmark freeze provenance](https://github.com/libertywing/endless-plugins/blob/main/reports/standalone-20261211.md)
 - [Install and enable in DSH](https://github.com/libertywing/endless-plugins/blob/main/reports/installing-in-dsh.md)
