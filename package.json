@@ -4,17 +4,17 @@
   "description": "Self-organizing math and physics skill library for DSH: 34 authored research skills, a session-start router, metadata search, usage recording, human-approved evolution proposals, and an optional read-only bridge for an externally installed math/physics skill pack.",
   "type": "module",
   "license": "MIT",
-  "author": "libertywing",
+  "author": "endless-frontic",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/libertywing/endless-math-physics.git"
+    "url": "git+https://github.com/endless-frontic/endless-math-physics.git"
   },
-  "homepage": "https://github.com/libertywing/endless-math-physics#readme",
+  "homepage": "https://github.com/endless-frontic/endless-math-physics#readme",
   "bugs": {
-    "url": "https://github.com/libertywing/endless-math-physics/issues"
+    "url": "https://github.com/endless-frontic/endless-math-physics/issues"
   },
   "keywords": [
     "dsh",

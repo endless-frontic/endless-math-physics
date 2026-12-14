@@ -30,7 +30,7 @@ The same excerpt reports estimated cost per task rising by **24.3%**.
 
 ## Reproduce / more
 
-- [Full technical report (PDF)](https://github.com/libertywing/endless-plugins/blob/main/technical-report/endless-context-manager-skill-router-2026-12.pdf)
-- [Full report excerpt](https://github.com/libertywing/endless-plugins/blob/main/reports/context-manager-and-skill-router.md)
-- [Benchmark freeze provenance](https://github.com/libertywing/endless-plugins/blob/main/reports/standalone-20261211.md)
-- [Install and enable in DSH](https://github.com/libertywing/endless-plugins/blob/main/reports/installing-in-dsh.md)
+- [Full technical report (PDF)](https://github.com/endless-frontic/endless-plugins/blob/main/technical-report/endless-context-manager-skill-router-2026-12.pdf)
+- [Full report excerpt](https://github.com/endless-frontic/endless-plugins/blob/main/reports/context-manager-and-skill-router.md)
+- [Benchmark freeze provenance](https://github.com/endless-frontic/endless-plugins/blob/main/reports/standalone-20261211.md)
+- [Install and enable in DSH](https://github.com/endless-frontic/endless-plugins/blob/main/reports/installing-in-dsh.md)

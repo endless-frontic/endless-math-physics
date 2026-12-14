@@ -21,7 +21,7 @@
 
 ## 复现 / 更多
 
-- [完整技术报告（PDF）](https://github.com/libertywing/endless-plugins/blob/main/technical-report/endless-context-manager-skill-router-2026-12.pdf)
-- [完整报告节选](https://github.com/libertywing/endless-plugins/blob/main/reports/context-manager-and-skill-router.md)
-- [基准冻结来源](https://github.com/libertywing/endless-plugins/blob/main/reports/standalone-20261211.md)
-- [在 DSH 中安装与启用](https://github.com/libertywing/endless-plugins/blob/main/reports/installing-in-dsh.md)
+- [完整技术报告（PDF）](https://github.com/endless-frontic/endless-plugins/blob/main/technical-report/endless-context-manager-skill-router-2026-12.pdf)
+- [完整报告节选](https://github.com/endless-frontic/endless-plugins/blob/main/reports/context-manager-and-skill-router.md)
+- [基准冻结来源](https://github.com/endless-frontic/endless-plugins/blob/main/reports/standalone-20261211.md)
+- [在 DSH 中安装与启用](https://github.com/endless-frontic/endless-plugins/blob/main/reports/installing-in-dsh.md)

@@ -20,7 +20,7 @@
 
 一份 2026 年 12 月的技术报告在四个基准上，以相同的 **DeepSeek-V4.1-Flash** 基线（采用 DSH 原生压缩）评估了技能路由设计。报告给出 **8.9% 的平均相对提升**：BrokenArxiv0926 49.69% → 59.71%，ArxivMath 0926 45.28% → 49.05%，TCSExam construction 0.8013 → 0.8221，PRL-Bench 83.40% → 87.32%，每任务成本则估计为 **+24.3%**。
 
-该评估使用了含 **41 张卡片**的技能库，并在 PRL-Bench 上加载了一张预选的 `prl-bench-researcher` 卡片。本公开包内置 **34 张卡片**；其余七张以下文所述的可选外部技能包形式单独安装，因此公开分数可能不同。摘要与注意事项见 [RESULTS.md](RESULTS.md)；完整的四配置表格见[技术报告节选](https://github.com/libertywing/endless-plugins/blob/main/reports/context-manager-and-skill-router.md)。
+该评估使用了含 **41 张卡片**的技能库，并在 PRL-Bench 上加载了一张预选的 `prl-bench-researcher` 卡片。本公开包内置 **34 张卡片**；其余七张以下文所述的可选外部技能包形式单独安装，因此公开分数可能不同。摘要与注意事项见 [RESULTS.md](RESULTS.md)；完整的四配置表格见[技术报告节选](https://github.com/endless-frontic/endless-plugins/blob/main/reports/context-manager-and-skill-router.md)。
 
 ## 要求
 
@@ -89,7 +89,7 @@ client 半边声明了 `dsh.client.platform: "web"` 和 `immediately: true`。�
 ### 通过 Endless 市场索引（一键）
 
 1. 若尚未启用，在 Plugins 页面启用可选的 **Plugin market** bundle（`@deepseek-ai/dsh-experimental-plugin-market-bundle`）。
-2. 在 **Plugins → Discover** 中添加索引 URL `https://libertywing.github.io/endless-plugins/market-index.json`。
+2. 在 **Plugins → Discover** 中添加索引 URL `https://endless-frontic.github.io/endless-plugins/market-index.json`。
 3. 搜索 **Skill Router** 并选择 **Install**，然后启用 **Self-organizing skill** 开关（默认关闭）。
 
 ### 手动安装

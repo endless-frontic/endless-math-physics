@@ -32,7 +32,7 @@ That evaluation used a **41-card** library and loaded a preselected `prl-bench-r
 PRL-Bench. This public package bundles **34 cards**; the remaining seven are installed separately as
 the optional external pack described below, so public scores can differ. Summary and caveats are in
 [RESULTS.md](RESULTS.md); the full four-configuration table is in
-[the technical-report excerpt](https://github.com/libertywing/endless-plugins/blob/main/reports/context-manager-and-skill-router.md).
+[the technical-report excerpt](https://github.com/endless-frontic/endless-plugins/blob/main/reports/context-manager-and-skill-router.md).
 
 ## Requirements
 
@@ -122,7 +122,7 @@ panel into `sidebar.footer.action` through `ctx.slots.inject`.
    (`@deepseek-ai/dsh-experimental-plugin-market-bundle`) in the Plugins page if
    it is not already on.
 2. In **Plugins → Discover**, add the index URL
-   `https://libertywing.github.io/endless-plugins/market-index.json`.
+   `https://endless-frontic.github.io/endless-plugins/market-index.json`.
 3. Search **Skill Router** and choose **Install**, then enable the
    **Self-organizing skill** switch (it defaults to off).
 
