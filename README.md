@@ -1,4 +1,4 @@
-# Math-Physics Skills
+# Skill Router
 
 A self-organizing **math and physics skill library** for
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH).
@@ -21,14 +21,16 @@ Everything runs locally. The bundle makes no network requests of its own.
 ## Reported effect
 
 A December 2026 technical report evaluated the skill-routing design against the same
-**DeepSeek-V4.1-Flash** baseline with native DSH compaction. It reports a **10.4% mean relative
-gain** over the baseline: BrokenArxiv0926 49.69% → 59.71%, ArxivMath 0926 45.28% → 49.05%, and
-TCSExam construction mean reward 0.8013 → 0.8221, at an estimated **+33.6% cost per task**.
+**DeepSeek-V4.1-Flash** baseline with native DSH compaction on four benchmarks. It reports an
+**8.9% mean relative gain**: BrokenArxiv0926 49.69% → 59.71%, ArxivMath 0926 45.28% → 49.05%,
+TCSExam construction 0.8013 → 0.8221, and PRL-Bench 83.40% → 87.32%, at an estimated **+24.3% cost
+per task**.
 
-That evaluation used a **41-card** library. This public package bundles **34 cards**; the remaining
-seven are installed separately as the optional external pack described below, so public scores can
-differ. The full excerpt, caveats, and the evaluation setup are in
-[the report](https://github.com/libertywing/endless-plugins/blob/main/reports/context-manager-and-skill-router.md).
+That evaluation used a **41-card** library and loaded a preselected `prl-bench-researcher` card on
+PRL-Bench. This public package bundles **34 cards**; the remaining seven are installed separately as
+the optional external pack described below, so public scores can differ. Summary and caveats are in
+[RESULTS.md](RESULTS.md); the full four-configuration table is in
+[the technical-report excerpt](https://github.com/libertywing/endless-plugins/blob/main/reports/context-manager-and-skill-router.md).
 
 ## Requirements
 
@@ -119,7 +121,7 @@ panel into `sidebar.footer.action` through `ctx.slots.inject`.
    it is not already on.
 2. In **Plugins → Discover**, add the index URL
    `https://libertywing.github.io/endless-plugins/market-index.json`.
-3. Search **Endless Math-Physics** and choose **Install**, then enable the
+3. Search **Skill Router** and choose **Install**, then enable the
    **Self-organizing skill** switch (it defaults to off).
 
 ### Manual install

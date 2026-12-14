@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.2 — 2026-12-14
+
+### Changed
+
+- Display name aligned with the December 2026 technical report: **Skill Router**.
+- Added `RESULTS.md`, a per-plugin excerpt of the report's evaluation numbers and caveats. No runtime
+  behavior changed.
+
 ## 0.4.1 — 2026-12-11
 
 ### Changed
