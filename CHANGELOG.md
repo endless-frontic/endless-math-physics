@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.4.4 — 2026-12-18
+
+### Changed
+
+- DSH compatibility range is now `>=0.2.1-rc.5 <0.3 || ^0.3.0-rc.4`, validated
+  against DSH 0.3.0-rc.4 while keeping 0.2.x support.
+- The metadata search tool is registered only while the switch is on and is
+  withdrawn when the switch turns off, instead of passing the `when` option
+  that DSH 0.3 removed. The frozen `profiles/plugins/math.js` and `tcs.js`
+  plugins use the same switch-gated registration.
+- The router is not injected when the agent's toolset has no `skill` tool, as
+  in the DSH 0.3 Chat preset. PTC agents, whose model entry is only `run_code`,
+  still receive it because skills remain callable from programs.
+- `tests/skill-plugin.spec.mjs` models the DSH 0.3 `agent/pre-step`
+  `{ kind: 'enter' }` decision, requires single-argument tool registration, and
+  covers switch-gated registration plus the Chat, PTC, and 0.2 fallback guards.
+
 ## 0.4.3 — 2026-12-14
 
 ### Added

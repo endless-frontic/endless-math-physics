@@ -10,6 +10,11 @@
  *   win duplicate names, the router adds a labelled trust-boundary group, and a
  *   missing directory is tolerated with a warning;
  * - invalid externalSkillDirs config values are warned about and ignored.
+ * - the search tool is registered only while the switch is on and is withdrawn
+ *   when the switch turns off (DSH 0.3 removed the `register` `when` option);
+ * - the router is not injected for an agent without the `skill` tool (the
+ *   0.3 Chat preset), but is still injected when a PTC root binds skills or
+ *   when a 0.2 tool service has no `getAll` to inspect.
  *
  * Run: node tests/skill-plugin.spec.mjs
  */
@@ -55,16 +60,24 @@ fs.writeFileSync(path.join(externalLibrary, 'research-math-solver', 'SKILL.md'),
 ].join('\n'), 'utf8')
 
 const { apply } = await import('../plugins/skill.js')
+const { writeSwitch } = await import('../lib/switches.js')
 
-function createContext() {
+function createContext({ visibleTools = ['skill'], legacyTools = false } = {}) {
   const providers = []
   const commands = new Map()
   const listeners = new Map()
   const tools = []
   const disposers = []
   const warnings = []
+  const defaultVisible = new Set(visibleTools)
   const ctx = {
     logger: { info: () => {}, warn: message => warnings.push(String(message)) },
+    get(name) {
+      if (name === 'tools') return ctx.tools
+      if (name === 'skills') return ctx.skills
+      if (name === 'commands') return ctx.commands
+      return undefined
+    },
     effect(fn) {
       const dispose = fn()
       if (typeof dispose === 'function') disposers.push(dispose)
@@ -90,10 +103,28 @@ function createContext() {
       },
     },
     tools: {
-      register(definition) {
+      register(definition, ...rest) {
+        assert.equal(rest.length, 0, 'DSH 0.3 tool registration takes no second argument')
+        if (tools.some(item => item.name === definition.name)) {
+          throw new Error(`duplicate tool: ${definition.name}`)
+        }
         tools.push(definition)
-        return () => {}
+        return () => {
+          const index = tools.indexOf(definition)
+          if (index !== -1) tools.splice(index, 1)
+        }
       },
+      ...(legacyTools ? {} : {
+        get(name, agent) {
+          const visible = agent?.visibleTools ?? defaultVisible
+          if (!visible.has(name)) return undefined
+          return tools.find(item => item.name === name) ?? { name }
+        },
+        getAll(agent) {
+          const visible = agent?.visibleTools ?? defaultVisible
+          return [...visible].map(name => tools.find(item => item.name === name) ?? { name })
+        },
+      }),
     },
   }
   return { ctx, providers, commands, listeners, tools, disposers, warnings }
@@ -144,8 +175,9 @@ try {
   assert.ok(preStep, 'pre-step listener registered')
   const decision = await preStep(
     { agent: { session }, signal: { aborted: false }, turn: 1, step: 1 },
-    async () => ({ kind: 'continue', messages: [] }),
+    async () => ({ kind: 'enter', messages: [] }),
   )
+  assert.equal(decision.kind, 'enter', '0.3 pre-step decision kind is preserved')
   const injected = decision.messages.filter(message => message.source?.kind === 'endless-math-physics-skill')
   assert.equal(injected.length, 1, 'router injected once')
   assert.equal(injected[0].role, 'user', 'router is a user message')
@@ -154,9 +186,64 @@ try {
   session.surface = { nodes: [1] }
   const second = await preStep(
     { agent: { session }, signal: { aborted: false }, turn: 1, step: 2 },
-    async () => ({ kind: 'continue', messages: [] }),
+    async () => ({ kind: 'enter', messages: [] }),
   )
   assert.equal(second.messages.length, 0, 'router not injected twice')
+
+  // DSH 0.3 Chat preset exposes only web tools; the router must not tell the
+  // model to call a missing `skill` tool.
+  const chatSession = {
+    header: { id: 'chat-session', origin: 'user', delegationDepth: 0 },
+    events: [],
+    surface: { nodes: [] },
+  }
+  const chatAgent = {
+    id: 'chat-session',
+    session: chatSession,
+    visibleTools: new Set(['web_search', 'web_fetch']),
+  }
+  const chatDecision = await preStep(
+    { agent: chatAgent, signal: { aborted: false }, turn: 1, step: 1 },
+    async () => ({ kind: 'enter', messages: [] }),
+  )
+  assert.equal(chatDecision.messages.length, 0, 'router not injected without a skill tool')
+  assert.equal(chatDecision.kind, 'enter', 'Chat decision kind is preserved')
+
+  // A PTC root lists only run_code as its model entry, but binds `skill` inside
+  // programs, so the router should still be injected there.
+  const ptcSession = {
+    header: { id: 'ptc-session', origin: 'user', delegationDepth: 0 },
+    events: [],
+    surface: { nodes: [] },
+  }
+  const ptcAgent = {
+    id: 'ptc-session',
+    session: ptcSession,
+    visibleTools: new Set(['run_code']),
+  }
+  const ptcDecision = await preStep(
+    { agent: ptcAgent, signal: { aborted: false }, turn: 1, step: 1 },
+    async () => ({ kind: 'enter', messages: [] }),
+  )
+  const ptcInjected = ptcDecision.messages.filter(message => message.source?.kind === 'endless-math-physics-skill')
+  assert.equal(ptcInjected.length, 1, 'router injected through a PTC root')
+
+  // A 0.2 tool service without getAll keeps the previous router behavior.
+  const legacy = createContext({ visibleTools: [], legacyTools: true })
+  cleanup.push(legacy)
+  apply(legacy.ctx, { enabled: true, access: 'either' })
+  const legacySession = {
+    header: { id: 'legacy-session', origin: 'user', delegationDepth: 0 },
+    events: [],
+    surface: { nodes: [] },
+  }
+  const legacyPreStep = legacy.listeners.get('agent/pre-step')?.[0]
+  const legacyDecision = await legacyPreStep(
+    { agent: { session: legacySession }, signal: { aborted: false }, turn: 1, step: 1 },
+    async () => ({ kind: 'enter', messages: [] }),
+  )
+  const legacyInjected = legacyDecision.messages.filter(message => message.source?.kind === 'endless-math-physics-skill')
+  assert.equal(legacyInjected.length, 1, 'router injected when the tool service has no getAll')
 
   const resultListener = bundled.listeners.get('tools/result')?.[0]
   assert.ok(resultListener, 'tools/result listener registered')
@@ -244,6 +331,27 @@ try {
   const mistypedCandidates = await mistyped.providers[0].list()
   assert.equal(mistypedCandidates.length, 34, 'non-array externalSkillDirs is ignored')
   assert.ok(mistyped.warnings.some(message => message.includes('must be an array')), 'non-array externalSkillDirs warned about')
+
+  // ---- Switch-gated search tool registration -----------------------------
+  writeSwitch('skill', false)
+  const disabled = createContext()
+  cleanup.push(disabled)
+  apply(disabled.ctx, { access: 'either' })
+  assert.equal(disabled.tools.length, 0, 'search tool not registered while the switch is off')
+  const disabledPreStep = disabled.listeners.get('agent/pre-step')?.[0]
+  const disabledDecision = await disabledPreStep(
+    { agent: { session }, signal: { aborted: false }, turn: 1, step: 1 },
+    async () => ({ kind: 'enter', messages: [] }),
+  )
+  assert.equal(disabledDecision.messages.length, 0, 'router not injected while the switch is off')
+
+  writeSwitch('skill', true)
+  assert.equal(disabled.tools.length, 1, 'search tool registered when the switch turns on')
+  assert.equal(disabled.tools[0].name, 'endless_skill_search', 'registered search tool')
+  writeSwitch('skill', false)
+  assert.equal(disabled.tools.length, 0, 'search tool withdrawn when the switch turns off')
+  writeSwitch('skill', true)
+  assert.equal(disabled.tools.length, 1, 'search tool registered again after re-enabling')
 
   console.log('skill-plugin: ok')
 } finally {

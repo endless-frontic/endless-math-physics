@@ -24,8 +24,9 @@
 
 ## 要求
 
-- DSH `>=0.2.1-rc.5 <0.3`。
+- DSH `>=0.2.1-rc.5 <0.3 || ^0.3.0-rc.4`。
 - Node.js `>=24.9.0`。
+- DSH 0.3 的内置 Chat 预设只提供 `web_search` 与 `web_fetch`，因此不会在那里注入路由器；Standard 与 PTC 会话仍会注入。
 - Web 面板需要 DSH Web profile（`dsh.client.platform: "web"`）；运行时功能无需它也能工作。
 
 ## 内容一览
@@ -184,7 +185,8 @@ Copy-Item "$old\skill-usage.jsonl","$old\skill-profiles.json","$old\switches.jso
 node --check index.js && node --check client.js
 node --check lib/routes.js && node --check lib/switches.js \
   && node --check lib/skill-library.js && node --check lib/skill-profile.js \
-  && node --check plugins/skill.js
+  && node --check plugins/skill.js \
+  && node --check profiles/plugins/math.js && node --check profiles/plugins/tcs.js
 node tests/skill-plugin.spec.mjs
 npm pack --dry-run --json
 ```

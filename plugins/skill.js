@@ -62,6 +62,33 @@ function isRootSession(session) {
   return (header.delegationDepth ?? 0) === 0
 }
 
+/**
+ * Whether the model can call the `skill` tool in this agent's toolset.
+ *
+ * DSH 0.3 agents such as the built-in Chat preset do not expose `skill`, so
+ * injecting the router there would instruct the model to use a missing tool.
+ * Older DSH releases without `tools.get`/`getAll` keep the previous behavior.
+ * A PTC root exposes only `run_code` as a model entry while still binding the
+ * skill tool inside programs, so it counts as available.
+ */
+function skillToolAvailable(ctx, agent) {
+  let tools
+  try {
+    tools = typeof ctx?.get === 'function' ? ctx.get('tools') : ctx?.tools
+  } catch {
+    return true
+  }
+  if (tools === undefined || tools === null) return true
+  if (typeof tools.get !== 'function' || typeof tools.getAll !== 'function') return true
+  try {
+    if (tools.get('skill', agent) !== undefined) return true
+    return tools.getAll(agent).some(entry => entry?.name === 'run_code')
+  } catch {
+    // A missing or conflicting root cannot offer the skill tool this step.
+    return false
+  }
+}
+
 function eventsOf(session) {
   if (typeof session?.snapshotEvents === 'function') return session.snapshotEvents()
   if (Array.isArray(session?.events)) return session.events
@@ -575,6 +602,7 @@ export function apply(ctx, config = {}) {
   ctx.effect(() => onChange((id, value) => {
     if (id !== 'skill') return
     enabled = value
+    syncSearchTool()
     invalidate()
     logger?.info?.(`[endless-math-physics] self-organizing skill switch -> ${value}`)
   }), 'endless-math-physics: skill switch')
@@ -585,7 +613,7 @@ export function apply(ctx, config = {}) {
     const decision = await next()
     if (!enabled || decision.kind === 'reject' || payload.signal?.aborted) return decision
     const session = payload.agent?.session
-    if (!isRootSession(session) || hasRouter(session)) return decision
+    if (!isRootSession(session) || hasRouter(session) || !skillToolAvailable(ctx, payload.agent)) return decision
     const skills = allSkills()
     if (skills.length === 0) return decision
     const visibleSkills = accessMode === 'closed_book'
@@ -628,9 +656,52 @@ export function apply(ctx, config = {}) {
 
   // Metadata-only search: the router can shortlist without loading a body, so
   // a preview never increments the skill's trigger count.
+  // DSH 0.3 removed the per-step `when` option from tool registration, so the
+  // tool is registered only while the switch is on and withdrawn when it turns
+  // off instead of staying advertised behind an ignored condition.
   const searchTool = createSearchTool(() => enabled, accessMode, allSkills)
+  let toolsService
+  let disposeSearchTool
+  const syncSearchTool = () => {
+    if (toolsService === undefined) return
+    if (enabled) {
+      if (disposeSearchTool === undefined) {
+        try {
+          const dispose = toolsService.register(searchTool)
+          disposeSearchTool = typeof dispose === 'function' ? dispose : () => {}
+        } catch (error) {
+          logger?.warn?.(`[endless-math-physics] skill search tool registration failed: ${error?.message ?? String(error)}`)
+        }
+      }
+      return
+    }
+    if (disposeSearchTool !== undefined) {
+      const dispose = disposeSearchTool
+      disposeSearchTool = undefined
+      try {
+        dispose()
+      } catch {
+        // The tool scope is already gone.
+      }
+    }
+  }
   ctx.inject(['tools'], toolsCtx => {
-    toolsCtx.effect(() => toolsCtx.tools.register(searchTool, { when: () => enabled }), 'endless-math-physics: skill search tool')
+    toolsCtx.effect(() => {
+      toolsService = toolsCtx.tools
+      syncSearchTool()
+      return () => {
+        toolsService = undefined
+        if (disposeSearchTool !== undefined) {
+          const dispose = disposeSearchTool
+          disposeSearchTool = undefined
+          try {
+            dispose()
+          } catch {
+            // The tool scope is already gone.
+          }
+        }
+      }
+    }, 'endless-math-physics: skill search tool')
   })
 
   ctx.inject(['commands'], commandCtx => {
