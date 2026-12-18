@@ -36,8 +36,10 @@ the optional external pack described below, so public scores can differ. Summary
 
 ## Requirements
 
-- DSH `>=0.2.1-rc.5 <0.3`.
+- DSH `>=0.2.1-rc.5 <0.3 || ^0.3.0-rc.4`.
 - Node.js `>=24.9.0`.
+- On DSH 0.3 the built-in Chat preset exposes only `web_search` and `web_fetch`,
+  so the router is not injected there; Standard and PTC sessions still get it.
 - The Web panel needs a DSH Web profile (`dsh.client.platform: "web"`); the
   runtime features work without it.
 
@@ -249,7 +251,8 @@ re-attributed.
 node --check index.js && node --check client.js
 node --check lib/routes.js && node --check lib/switches.js \
   && node --check lib/skill-library.js && node --check lib/skill-profile.js \
-  && node --check plugins/skill.js
+  && node --check plugins/skill.js \
+  && node --check profiles/plugins/math.js && node --check profiles/plugins/tcs.js
 node tests/skill-plugin.spec.mjs
 npm pack --dry-run --json
 ```
