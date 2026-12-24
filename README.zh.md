@@ -16,6 +16,8 @@
 
 一切都在本地运行。该 bundle 自身不发起任何网络请求。
 
+**论文：** [arXiv:2612.22220](https://arxiv.org/abs/2612.22220) — *Endless-Harness: Parallel Context Management and On-Demand Skill Routing for Long-Horizon Agents*（2026 年 12 月）。
+
 ## 报告的效果
 
 一份 2026 年 12 月的技术报告在四个基准上，以相同的 **DeepSeek-V4.1-Flash** 基线（采用 DSH 原生压缩）评估了技能路由设计。报告给出 **8.9% 的平均相对提升**：BrokenArxiv0926 49.69% → 59.71%，ArxivMath 0926 45.28% → 49.05%，TCSExam construction 0.8013 → 0.8221，PRL-Bench 83.40% → 87.32%，每任务成本则估计为 **+24.3%**。
@@ -24,7 +26,7 @@
 
 ## 要求
 
-- DSH `>=0.2.1-rc.5 <0.3`。
+- DSH `>=0.2.1-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0`（0.2 与 0.3 系列；含预发布版本）。已在 DSH 0.2.2-rc.5 与 0.3.0-rc.5 上实测。
 - Node.js `>=24.9.0`。
 - Web 面板需要 DSH Web profile（`dsh.client.platform: "web"`）；运行时功能无需它也能工作。
 

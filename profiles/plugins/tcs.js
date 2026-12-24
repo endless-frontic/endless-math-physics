@@ -751,6 +751,7 @@ export function apply(ctx, config = {}) {
   ctx.effect(() => onChange((id, value) => {
     if (id !== 'skill') return
     enabled = value
+    syncSearchTool()
     invalidate()
     ctx.logger?.info?.(`[dsh-rsi] 自组织Skill 开关 -> ${value}`)
   }), 'dsh-rsi: skill switch')
@@ -859,8 +860,31 @@ export function apply(ctx, config = {}) {
   // Metadata-only search: the router can shortlist without loading a body, so
   // a preview never increments the skill's trigger count.
   const searchTool = createSearchTool(() => enabled, accessMode)
+  let toolsCtxRef
+  let disposeSearchTool
+  const syncSearchTool = () => {
+    if (toolsCtxRef === undefined) return
+    if (enabled && disposeSearchTool === undefined) {
+      disposeSearchTool = toolsCtxRef.tools.register(searchTool)
+    } else if (!enabled && disposeSearchTool !== undefined) {
+      const dispose = disposeSearchTool
+      disposeSearchTool = undefined
+      dispose()
+    }
+  }
   ctx.inject(['tools'], toolsCtx => {
-    toolsCtx.effect(() => toolsCtx.tools.register(searchTool, { when: () => enabled }), 'dsh-rsi: skill search tool')
+    toolsCtxRef = toolsCtx
+    toolsCtx.effect(() => {
+      syncSearchTool()
+      return () => {
+        toolsCtxRef = undefined
+        if (disposeSearchTool !== undefined) {
+          const dispose = disposeSearchTool
+          disposeSearchTool = undefined
+          dispose()
+        }
+      }
+    }, 'dsh-rsi: skill search tool')
   })
 
   ctx.inject(['commands'], commandCtx => {

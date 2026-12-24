@@ -20,6 +20,8 @@ It ships 34 bounded research skills plus the machinery that makes them usable:
 
 Everything runs locally. The bundle makes no network requests of its own.
 
+**Paper:** [arXiv:2612.22220](https://arxiv.org/abs/2612.22220) — *Endless-Harness: Parallel Context Management and On-Demand Skill Routing for Long-Horizon Agents* (December 2026).
+
 ## Reported effect
 
 A December 2026 technical report evaluated the skill-routing design against the same
@@ -36,7 +38,7 @@ the optional external pack described below, so public scores can differ. Summary
 
 ## Requirements
 
-- DSH `>=0.2.1-rc.5 <0.3`.
+- DSH `>=0.2.1-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0` (0.2 and 0.3 lines; prereleases included). Tested on DSH 0.2.2-rc.5 and 0.3.0-rc.5.
 - Node.js `>=24.9.0`.
 - The Web panel needs a DSH Web profile (`dsh.client.platform: "web"`); the
   runtime features work without it.

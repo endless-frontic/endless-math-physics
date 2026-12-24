@@ -1,6 +1,6 @@
 {
   "name": "endless-math-physics",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "Self-organizing math and physics skill library for DSH: 34 authored research skills, a session-start router, metadata search, usage recording, human-approved evolution proposals, and an optional read-only bridge for an externally installed math/physics skill pack.",
   "type": "module",
   "license": "MIT",
@@ -23,7 +23,13 @@
     "skill-library",
     "mathematics",
     "physics",
-    "research"
+    "research",
+    "dsh-plugin",
+    "deepseek-harness",
+    "skill-router",
+    "agent-skills",
+    "lean",
+    "long-horizon"
   ],
   "icon": "./icon.svg",
   "exports": {
@@ -55,7 +61,7 @@
     "profiles/**"
   ],
   "engines": {
-    "dsh": ">=0.2.1-rc.5 <0.3",
+    "dsh": ">=0.2.1-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0",
     "node": ">=24.9.0"
   },
   "dsh": {

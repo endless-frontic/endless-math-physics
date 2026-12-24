@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.4 — 2026-12-24
+
+### Changed
+
+- Added DSH 0.3 compatibility: `engines.dsh` now accepts `0.2.1-rc.5` through `0.2.x` and
+  `0.3.0-rc.1` through `0.3.x` (`>=0.2.1-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0`); tested on DSH
+  0.2.2-rc.5 and 0.3.0-rc.5.
+- Migrated the metadata search tool to the DSH 0.3 tool registry: registration now follows the
+  live Self-organizing skill switch instead of the removed `{ when }` option (main plugin and
+  frozen math/tcs profiles).
+- Added the arXiv technical-report link and discovery keywords. No behavior change.
+
 ## 0.4.3 — 2026-12-14
 
 ### Added

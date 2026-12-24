@@ -575,6 +575,7 @@ export function apply(ctx, config = {}) {
   ctx.effect(() => onChange((id, value) => {
     if (id !== 'skill') return
     enabled = value
+    syncSearchTool()
     invalidate()
     logger?.info?.(`[endless-math-physics] self-organizing skill switch -> ${value}`)
   }), 'endless-math-physics: skill switch')
@@ -629,8 +630,31 @@ export function apply(ctx, config = {}) {
   // Metadata-only search: the router can shortlist without loading a body, so
   // a preview never increments the skill's trigger count.
   const searchTool = createSearchTool(() => enabled, accessMode, allSkills)
+  let toolsCtxRef
+  let disposeSearchTool
+  const syncSearchTool = () => {
+    if (toolsCtxRef === undefined) return
+    if (enabled && disposeSearchTool === undefined) {
+      disposeSearchTool = toolsCtxRef.tools.register(searchTool)
+    } else if (!enabled && disposeSearchTool !== undefined) {
+      const dispose = disposeSearchTool
+      disposeSearchTool = undefined
+      dispose()
+    }
+  }
   ctx.inject(['tools'], toolsCtx => {
-    toolsCtx.effect(() => toolsCtx.tools.register(searchTool, { when: () => enabled }), 'endless-math-physics: skill search tool')
+    toolsCtxRef = toolsCtx
+    toolsCtx.effect(() => {
+      syncSearchTool()
+      return () => {
+        toolsCtxRef = undefined
+        if (disposeSearchTool !== undefined) {
+          const dispose = disposeSearchTool
+          disposeSearchTool = undefined
+          dispose()
+        }
+      }
+    }, 'endless-math-physics: skill search tool')
   })
 
   ctx.inject(['commands'], commandCtx => {
