@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.6 — 2027-01-01
+
+### Changed
+
+- Explicit route admission: the `/endless-math-physics/api` route now declares
+  `auth: 'required'` (existing same-origin check retained). This addresses DSH
+  route-admission expectations and marketplace review feedback.
+
 ## 0.4.5 — 2027-01-01
 
 ### Changed
