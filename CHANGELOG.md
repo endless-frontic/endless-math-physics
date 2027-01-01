@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.5 — 2027-01-01
+
+### Changed
+
+- Added DSH 0.4 support: `engines.dsh` now also accepts `0.4.0-rc.2` through `0.4.x`
+  (`|| >=0.4.0-rc.2 <0.5.0-0`); tested on DSH 0.4.0-rc.2 and on frozen skill/both profiles.
+  Existing DSH 0.2 / 0.3 support is unchanged.
+
 ## 0.4.4 — 2026-12-24
 
 ### Changed

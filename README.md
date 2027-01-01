@@ -38,7 +38,7 @@ the optional external pack described below, so public scores can differ. Summary
 
 ## Requirements
 
-- DSH `>=0.2.1-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0` (0.2 and 0.3 lines; prereleases included). Tested on DSH 0.2.2-rc.5 and 0.3.0-rc.5.
+- DSH `>=0.2.1-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0 || >=0.4.0-rc.2 <0.5.0-0` (0.2, 0.3 and 0.4 lines; prereleases included). Tested on DSH 0.2.2-rc.5, 0.3.0-rc.5 and 0.4.0-rc.2.
 - Node.js `>=24.9.0`.
 - The Web panel needs a DSH Web profile (`dsh.client.platform: "web"`); the
   runtime features work without it.
